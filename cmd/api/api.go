@@ -38,6 +38,16 @@ func (app *application) mount() http.Handler {
 	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Hello world"))
 	})
+	r.Route("/v1", func(r chi.Router) {
+		r.Get("/health", healthCheckHandler)
+		r.Route("/posts", func(r chi.Router) {
+			r.Post("/", app.createPostHandler)
+			r.Route("/{postID}", func(r chi.Router) {
+				r.Get("/", app.getPostByIdHandler)
+			})
+		})
+	})
+
 	return r
 }
 

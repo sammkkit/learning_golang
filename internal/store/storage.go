@@ -8,7 +8,7 @@ import (
 type Storage struct {
 	Posts interface {
 		CreatePost(context.Context, *Post) error
-		GetPosts()
+		GetPostById(context.Context, int64) (*Post, error)
 	}
 	Users interface {
 		CreateUser(context.Context, *User) error

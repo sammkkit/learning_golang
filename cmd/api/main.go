@@ -26,10 +26,10 @@ func main() {
 		},
 	}
 	db, err := db.NewDb(cfg.db.addr, cfg.db.maxOpenConns, cfg.db.maxIdleConns, cfg.db.maxIdleTime)
-	defer db.Close()
 	if err != nil {
 		log.Fatal(err)
 	}
+	defer db.Close()
 	store := store.NewStorage(db)
 	app := &application{
 		config: cfg,
